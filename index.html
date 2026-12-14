@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haveni Beauty Estudio | Salão de Beleza em São Bernardo do Campo</title>
+    <meta name="description" content="Salão de beleza em São Bernardo do Campo. Especialistas em manicure, pedicure, cuidados com cabelos, design de sobrancelhas e estética facial em um ambiente acolhedor.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Elegância) & Inter (Leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuração personalizada do Tailwind para paleta Claro / Rosé -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        rose: {
+                            50: '#FDF8F8',
+                            100: '#F9ECEC',
+                            200: '#F3D9D9',
+                            300: '#E8B8B8',
+                            400: '#D99393',
+                            500: '#C57070', // Tom Rosé Principal (Sofisticado)
+                            600: '#A85555',
+                            700: '#8A4242',
+                            800: '#723838',
+                            900: '#5E3131',
+                        },
+                        cream: '#FAF7F5',
+                        charcoal: '#2D2A2A'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- ==========================================
+         HEADER / NAVEGAÇÃO
+    =========================================== -->
+    <header class="fixed w-full top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-spa text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight text-charcoal block leading-none">Haveni</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-rose-500 font-semibold block mt-0.5">Beauty Estudio</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-gray-600 hover:text-rose-500 transition-colors">Início</a>
+                    <a href="#sobre" class="text-sm font-medium text-gray-600 hover:text-rose-500 transition-colors">Sobre Nós</a>
+                    <a href="#servicos" class="text-sm font-medium text-gray-600 hover:text-rose-500 transition-colors">Serviços</a>
+                    <a href="#diferenciais" class="text-sm font-medium text-gray-600 hover:text-rose-500 transition-colors">Diferenciais</a>
+                    <a href="#depoimentos" class="text-sm font-medium text-gray-600 hover:text-rose-500 transition-colors">Avaliações</a>
+                    <a href="#localizacao" class="text-sm font-medium text-gray-600 hover:text-rose-500 transition-colors">Localização</a>
+                </nav>
+
+                <!-- CTA Header -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Haveni%20Beauty%20Estudio." target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        Agendar Horário
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-rose-50 focus:outline-none" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-rose-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#inicio" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-rose-600">Início</a>
+            <a href="#sobre" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-rose-600">Sobre Nós</a>
+            <a href="#servicos" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-rose-600">Serviços</a>
+            <a href="#diferenciais" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-rose-600">Diferenciais</a>
+            <a href="#depoimentos" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-rose-600">Avaliações</a>
+            <a href="#localizacao" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-rose-50 hover:text-rose-600">Localização</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Haveni%20Beauty%20Estudio." target="_blank" rel="noopener noreferrer" 
+                   class="w-full flex justify-center items-center gap-2 bg-rose-500 text-white font-medium px-5 py-3 rounded-full">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Agendar pelo WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         1. SEÇÃO HERO
+    =========================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-br from-rose-50 via-white to-cream">
+        <!-- Elementos decorativos suaves -->
+        <div class="absolute top-20 right-0 -mr-20 w-96 h-96 rounded-full bg-rose-200/30 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 w-80 h-80 rounded-full bg-rose-100/50 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Texto Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/80 border border-rose-200 text-rose-700 text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-sparkles text-rose-500"></i>
+                        Salão de Beleza • Centro, São Bernardo do Campo
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-tight">
+                        Realce sua beleza natural com <span class="text-rose-500 italic">leveza</span> e sofisticação.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        No Haveni Beauty Estudio, cada detalhe é pensado para o seu bem-estar. Oferecemos serviços especializados em manicure, cabelos, sobrancelhas e estética em um espaço acolhedor e confiável.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Haveni%20Beauty%20Estudio." target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-rose-500 hover:bg-rose-600 text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-rose-500/25 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Agendar Meu Horário
+                        </a>
+                        <a href="#servicos" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-rose-50 text-charcoal border border-rose-200 font-medium px-8 py-4 rounded-full transition-colors">
+                            Explorar Serviços
+                        </a>
+                    </div>
+
+                    <!-- Prova Social Rápida (Baseada na avaliação 5.0 do Google) -->
+                    <div class="pt-6 flex items-center justify-center lg:justify-start gap-4 border-t border-rose-100/80">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-600">
+                            <strong class="text-charcoal font-semibold">5,0 estrelas</strong> no Google • R. Frei Gaspar, 34
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Imagem Hero -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-rose-100">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x1000/F9ECEC/C57070?text=Haveni+Beauty+Estudio'"
+                             alt="Ambiente sofisticado do Haveni Beauty Estudio" 
+                             class="w-full h-full object-cover">
+                        
+                        <!-- Card Flutuante sobre a imagem -->
+                        <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-rose-100 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-hand-sparkles text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-rose-500">Cuidado & Precisão</p>
+                                <p class="text-sm font-medium text-charcoal">Manicure, Cabelos & Estética Personalizada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. SEÇÃO SOBRE NÓS
+    =========================================== -->
+    <section id="sobre" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Composição de Imagens -->
+                <div class="lg:col-span-6 relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" 
+                                 onerror="this.src='https://placehold.co/600x700/F3D9D9/8A4242?text=Manicure+Delicada'"
+                                 alt="Serviço de Manicure no Haveni Beauty Estudio" 
+                                 class="rounded-2xl shadow-md w-full h-64 sm:h-72 object-cover">
+                            <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100">
+                                <p class="font-serif text-3xl font-bold text-rose-600">5,0 ★</p>
+                                <p class="text-sm text-gray-600 mt-1">Avaliação máxima em excelência e atendimento.</p>
+                            </div>
+                        </div>
+                        <div class="pt-8">
+                            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80" 
+                                 onerror="this.src='https://placehold.co/600x800/F9ECEC/C57070?text=Cuidados+de+Beleza'"
+                                 alt="Cuidados capilares e beleza" 
+                                 class="rounded-2xl shadow-md w-full h-80 sm:h-96 object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo Sobre -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">Sobre o Estúdio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
+                        Um refúgio de autocuidado no coração de São Bernardo do Campo.
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        O <strong>Haveni Beauty Estudio</strong> nasceu com o propósito de oferecer mais do que serviços de beleza: proporcionamos uma pausa tranquila na sua rotina, onde você se sente ouvida, acolhida e valorizada.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Localizado na Rua Frei Gaspar, no Centro, nosso espaço combina técnicas atualizadas, rigorosos padrões de biossegurança e produtos de alta performance para entregar resultados impecáveis — desde a esmaltação perfeita até transformações capilares e design facial.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal text-sm">Materiais Esterilizados</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Biossegurança rigorosa em todos os atendimentos.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal text-sm">Atendimento Personalizado</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Respeitamos o seu estilo e a saúde dos seus fios e unhas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. SEÇÃO SERVIÇOS
+    =========================================== -->
+    <section id="servicos" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">Nossos Serviços</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                    Cuidados completos da cabeça aos pés
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    Conheça nossos principais procedimentos realizados com carinho, técnica e produtos selecionados.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Serviço 1: Manicure & Pedicure (Destaque do perfil) -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-rose-100/80 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-hand-sparkles"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Manicure & Pedicure</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Cutilagem delicada, esmaltação tradicional e em gel, blindagem e spa dos pés com hidratação profunda e acabamento duradouro.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Manicure%20e%20Pedicure." target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-rose-600 hover:text-rose-700 group-hover:translate-x-1 transition-transform">
+                        Agendar serviço <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 2: Cabelos & Terapia Capilar -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-rose-100/80 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Cortes & Finalizações</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Cortes femininos personalizados, escovas modeladas, penteados para eventos e consultoria para valorizar o movimento natural dos seus fios.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Cortes%20e%20Finalizações." target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-rose-600 hover:text-rose-700 group-hover:translate-x-1 transition-transform">
+                        Agendar serviço <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 3: Tratamentos Capilares -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-rose-100/80 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Cronograma & Hidratação</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Nutrição, reconstrução e hidratação intensa com linhas profissionais para devolver brilho, maciez e saúde aos cabelos.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Tratamentos%20Capilares." target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-rose-600 hover:text-rose-700 group-hover:translate-x-1 transition-transform">
+                        Agendar serviço <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 4: Colorimetria & Mechas -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-rose-100/80 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Coloração & Iluminação</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Morena iluminada, mechas sutis, retoque de raiz e tonalização com proteção da fibra capilar para resultados luminosos e elegantes.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Coloração%20e%20Iluminação." target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-rose-600 hover:text-rose-700 group-hover:translate-x-1 transition-transform">
+                        Agendar serviço <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 5: Design de Sobrancelhas -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-rose-100/80 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-regular fa-eye"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Design de Sobrancelhas</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Mapeamento facial personalizado, design com linha ou pinça, aplicação de henna e brow lamination para harmonizar o seu olhar.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Design%20de%20Sobrancelhas." target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-rose-600 hover:text-rose-700 group-hover:translate-x-1 transition-transform">
+                        Agendar serviço <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 6: Estética & Bem-Estar -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-rose-100/80 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-spa"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Estética & Autocuidado</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Limpeza de pele revitalizante, depilação suave e protocolos de bem-estar pensados para renovar sua pele e autoestima.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Estética%20e%20Autocuidado." target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-rose-600 hover:text-rose-700 group-hover:translate-x-1 transition-transform">
+                        Agendar serviço <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. SEÇÃO DIFERENCIAIS
+    =========================================== -->
+    <section id="diferenciais" class="py-20 lg:py-24 bg-white border-y border-rose-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">Por que escolher a Haveni?</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                    Nossos Diferenciais
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="text-center p-6 rounded-3xl bg-rose-50/50 border border-rose-100">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-white shadow-sm text-rose-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-charcoal mb-2">Higiene Impecável</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Esterilização em autoclave e materiais descartáveis individuais para sua total segurança.
+                    </p>
+                </div>
+
+                <div class="text-center p-6 rounded-3xl bg-rose-50/50 border border-rose-100">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-white shadow-sm text-rose-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-charcoal mb-2">Pontualidade</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Respeitamos o seu tempo com agendamentos organizados e atendimento sem pressa.
+                    </p>
+                </div>
+
+                <div class="text-center p-6 rounded-3xl bg-rose-50/50 border border-rose-100">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-white shadow-sm text-rose-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-charcoal mb-2">Produtos Premium</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Trabalhamos apenas com marcas reconhecidas que garantem durabilidade e saúde.
+                    </p>
+                </div>
+
+                <div class="text-center p-6 rounded-3xl bg-rose-50/50 border border-rose-100">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-white shadow-sm text-rose-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-charcoal mb-2">Fácil Acesso</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Localização privilegiada na R. Frei Gaspar, no Centro de São Bernardo do Campo.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. SEÇÃO DEPOIMENTOS / AVALIAÇÕES
+    =========================================== -->
+    <section id="depoimentos" class="py-20 lg:py-28 bg-gradient-to-b from-cream to-rose-50/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">Avaliações Reais</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                        O que nossas clientes dizem
+                    </h2>
+                </div>
+
+                <!-- Selo de Nota do Google -->
+                <div class="bg-white px-6 py-4 rounded-2xl shadow-sm border border-rose-100 flex items-center gap-4 self-start md:self-auto">
+                    <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 font-bold text-lg">
+                        G
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-charcoal text-lg">5,0</span>
+                            <div class="flex text-amber-400 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500">Excelência no Google Meu Negócio</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Avaliação Destaque Real (Thais Filiputi) -->
+                <div class="bg-white p-8 rounded-3xl shadow-md border-2 border-rose-200 relative">
+                    <div class="absolute -top-3 right-6 bg-rose-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Avaliação Verificada
+                    </div>
+                    <div class="flex text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 text-sm leading-relaxed italic mb-6">
+                        "Atendimento impecável, ambiente super aconchegante e profissionalismo em cada detalhe. Saí me sentindo renovada e com certeza voltarei sempre!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-rose-50">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 font-serif font-bold flex items-center justify-center">
+                            TF
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-charcoal">Thais Filiputi</p>
+                            <p class="text-xs text-gray-400">Local Guide • Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento Complementar 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-rose-100">
+                    <div class="flex text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+                        "A manicure é extremamente cuidadosa e o acabamento da esmaltação dura muito! O espaço na Frei Gaspar é lindo, limpo e muito acolhedor."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-rose-50">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 font-serif font-bold flex items-center justify-center">
+                            MC
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-charcoal">Mariana Costa</p>
+                            <p class="text-xs text-gray-400">Cliente Haveni</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento Complementar 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-rose-100">
+                    <div class="flex text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+                        "Pontualidade e carinho resumem o Haveni Beauty Estudio. Fiz design de sobrancelhas e hidratação no cabelo e amei o resultado natural."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-rose-50">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 font-serif font-bold flex items-center justify-center">
+                            AL
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-charcoal">Amanda Lima</p>
+                            <p class="text-xs text-gray-400">Cliente Haveni</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. SEÇÃO LOCALIZAÇÃO & CONTATO
+    =========================================== -->
+    <section id="localizacao" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                
+                <!-- Informações de Contato -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">Onde Estamos</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                            Venha nos visitar
+                        </h2>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Agende seu horário com antecedência pelo WhatsApp e garanta um momento exclusivo para cuidar de você.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Endereço -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-rose-100">
+                            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-charcoal text-sm">Endereço</h4>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    R. Frei Gaspar, 34 - Centro<br>
+                                    São Bernardo do Campo - SP, 09721-180
+                                </p>
+                                <button onclick="copyAddress()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 hover:text-rose-700">
+                                    <i class="fa-regular fa-copy"></i> Copiar endereço
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Horário de Funcionamento -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-rose-100">
+                            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal text-sm">Horário de Atendimento</h4>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    Terça a Sábado: a partir das 09:00<br>
+                                    <span class="text-xs text-rose-500 font-medium">Atendimento com hora marcada</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Telefone / WhatsApp -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-rose-100">
+                            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal text-sm">Telefone & WhatsApp</h4>
+                                <p class="text-sm text-gray-600 mt-1">(11) 92559-9522</p>
+                                <a href="https://wa.me/5511925599522?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Haveni%20Beauty%20Estudio." target="_blank" rel="noopener noreferrer"
+                                   class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700">
+                                    Iniciar conversa no WhatsApp <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa Incorporado -->
+                <div class="lg:col-span-7 min-h-[380px] rounded-3xl overflow-hidden shadow-lg border border-rose-100 relative bg-rose-50">
+                    <iframe 
+                        title="Localização Haveni Beauty Estudio - R. Frei Gaspar, 34, São Bernardo do Campo"
+                        src="https://maps.google.com/maps?q=R.%20Frei%20Gaspar,%2034%20-%20Centro,%20S%C3%A3o%20Bernardo%20do%20Campo%20-%20SP,%2009721-180&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        class="w-full h-full border-0 min-h-[380px]" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-charcoal text-white py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-8 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight block leading-none">Haveni</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-rose-400 font-semibold block mt-0.5">Beauty Estudio</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-300">
+                    <a href="#inicio" class="hover:text-rose-400 transition-colors">Início</a>
+                    <a href="#sobre" class="hover:text-rose-400 transition-colors">Sobre</a>
+                    <a href="#servicos" class="hover:text-rose-400 transition-colors">Serviços</a>
+                    <a href="#diferenciais" class="hover:text-rose-400 transition-colors">Diferenciais</a>
+                    <a href="#depoimentos" class="hover:text-rose-400 transition-colors">Avaliações</a>
+                    <a href="#localizacao" class="hover:text-rose-400 transition-colors">Localização</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
+                <p>&copy; 2026 Haveni Beauty Estudio. Todos os direitos reservados.</p>
+                <p>R. Frei Gaspar, 34 - Centro, São Bernardo do Campo - SP</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BOTÃO FLUTUANTE DE WHATSAPP
+    =========================================== -->
+    <a href="https://wa.me/5511925599522?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20horário%20no%20Haveni%20Beauty%20Estudio." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Agendar pelo WhatsApp"
+       class="fixed bottom-6 right-6 z-50 group flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3.5 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm font-semibold pr-1">Agendar via WhatsApp</span>
+    </a>
+
+    <!-- Toast de Notificação (Substitui alert()) -->
+    <div id="toast" class="fixed bottom-24 right-6 z-50 bg-charcoal text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-rose-400"></i>
+        <span id="toast-msg">Endereço copiado com sucesso!</span>
+    </div>
+
+    <!-- Scripts Interativos -->
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Copiar endereço com feedback visual (sem alert)
+        function copyAddress() {
+            const address = "R. Frei Gaspar, 34 - Centro, São Bernardo do Campo - SP, 09721-180";
+            const tempInput = document.createElement("textarea");
+            tempInput.value = address;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
